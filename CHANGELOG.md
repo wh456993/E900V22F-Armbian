@@ -20,8 +20,12 @@
 - 调整 §5 对 pinctrl 的描述，仅保留实测现象与排查结论
 - 寄存器参数（ETH_PLL / CNTL1 / CNTL2 / PRG_ETH0）保持不变
 
+### 许可与发布
+- 许可证定为 Apache License 2.0（`LICENSE` 为官方全文）
+- README 改为对外介绍页
+
 ### 仓库结构
-- 新增 `README.md`、`CHANGELOG.md`、`LICENSE`（占位，待选定）
+- 新增 `README.md`、`CHANGELOG.md` 与 `LICENSE`（Apache License 2.0）
 - 拆出 `docs/网口驱动修复原理.md`、`docs/旁路由与DHCP分流.md`
 - 落地真实文件：`dtb/`（dtb + 反编译 dts + `SHA256SUMS`）、`scripts/`（eth 修复与 tproxy 脚本、systemd 单元）、`config-examples/`
 
