@@ -1,0 +1,16 @@
+[Unit]
+Description=GXLX3 onboard eth0 (RMII internal PHY) ETH_PLL register fix
+Documentation=file:///usr/local/sbin/gxlx3-eth-fix.py
+After=systemd-udevd.service systemd-modules-load.service local-fs.target
+Before=NetworkManager.service network-pre.target
+Wants=network-pre.target
+ConditionPathExists=/dev/mem
+ConditionPathExists=/usr/local/sbin/gxlx3-eth-fix.py
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh /usr/local/sbin/gxlx3-eth-fix.sh
+
+[Install]
+WantedBy=multi-user.target

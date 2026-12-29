@@ -1,0 +1,19 @@
+LICENSE — 尚未选定（待作者填写）
+
+本仓库目前没有生效的开源许可证。在作者选定并写入正式许可证文本之前，
+默认保留所有权利（All rights reserved）。
+
+建议在公开发布前选择其一，并把完整许可证原文替换本文件：
+
+1) 若希望文档与自制脚本尽量宽松：
+   - 文档（docs/、README.md、CHANGELOG.md）：CC BY-SA 4.0 或 CC BY 4.0
+   - 脚本（scripts/ 下的 .py/.sh/.service）：MIT
+2) 若希望整体统一：MIT 或 Apache-2.0（文档与脚本一起）
+
+需要特别注意的第三方来源：
+- dtb/board-phy-pwrc.dts 派生自 Linux 内核源码树中的设备树文件，
+  内核设备树通常为 GPL-2.0（or later），对外分发时应保留相应许可证与署名信息。
+- ophub 项目（amlogic-s9xxx-armbian）的镜像/脚本有其自身许可证，
+  本仓库不复制其代码，仅引用其名称与发布信息。
+
+选定后请把本文件替换为完整许可证正文，并在 README.md 的「许可证」一节同步更新。

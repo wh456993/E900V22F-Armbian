@@ -1,0 +1,13 @@
+[Unit]
+Description=mihomo TPROXY rules (旁路由)
+After=network-online.target mihomo.service
+Wants=network-online.target mihomo.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/mihomo-tproxy.sh start
+ExecStop=/usr/local/sbin/mihomo-tproxy.sh stop
+
+[Install]
+WantedBy=multi-user.target
