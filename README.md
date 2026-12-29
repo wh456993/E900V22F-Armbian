@@ -2,7 +2,7 @@
 
 创维 **E900V22F**（Amlogic **S905L3SB**，2GB RAM / 8GB eMMC，内置 100M 网口）刷 **Armbian** 并做旁路由分流的实测记录、脚本与 DTB。
 
-> 基于**单台设备**的实测，仅供同型号/同批次参考；其他 PCB 批次、PHY 配置、U-Boot 环境都可能不同，不保证直接适用。
+> 基于单台设备实测整理，不同 PCB 批次、PHY 或 U-Boot 环境可能存在差异，操作前请自行核对。
 
 ## 内容
 
@@ -15,7 +15,7 @@
 | `scripts/` | `gxlx3-eth-fix.py` / `.sh` / `.service`、`mihomo-tproxy.sh` / `mihomo-tproxy.service`、`mihomo.service` |
 | `config-examples/` | `etalab.conf`（dnsmasq 示例，含修订后的地址规划）、`uEnv.txt.example`、`mihomo-fakeip-snippet.yaml`、`99-zzz-etalab-fakeip.conf` |
 | `CHANGELOG.md` | 版本变更 |
-| `LICENSE` | 许可证（**当前待作者选定**） |
+| `LICENSE` | 许可证（**待选定**） |
 
 ## 快速指引
 
@@ -38,21 +38,13 @@
 - 首次登录后请立刻修改 root 密码；`mihomo` 的 `secret` 请用强随机值。
 - 直接写 `/dev/mem` 寄存器（`gxlx3-eth-fix.py`）必须 root，且有导致系统异常的风险，详见主手册 §8.6。
 
-## 内部资料目录（不入库）
+## 内部资料目录
 
-`internal/` 只在本机保留，已在 `.gitignore` 中排除，**不要提交到公开仓库**。里面是带真实设备标识/口令/订阅信息的原始材料：
-
-- 早期诊断与实施报告（`E900-ETH-DIAG-01…`、`E900-ETH-FIX-01/02…`、`E900-MIHOMO-03…`）
-- 内部版 v1 手册、原始信息汇总、工作汇报
-- `E900-ETH-FIX-01备份/`（当时的 `board.dtb`、`eth-rmii-fix.*`、`uEnv.txt`、`zImage`/`uInitrd`）
-- `e900-eth-fix.tar`：修复期间的工作目录打包（`dtb-work/` 含 `board-phy.dts` 中间版本与 `regdump*.py`、参考驱动 `ref/`、内核源码树与 tarball、`mihomo-config.yaml`/`sub.yaml`），解包可对照
-- 镜像 `armbian-e900v22e.img(.gz)`
-
-如需把其中某份材料公开，请先单独脱敏（MAC/UUID/口令/订阅/出口 IP）后再移出 `internal/` 并入库。
+`internal/` 仅本地保留（含真实设备标识与凭据的原始资料），已在 `.gitignore` 中排除，不随仓库发布。
 
 ## 许可证
 
-见 `LICENSE`（**待作者选定**）。
+见 `LICENSE`（**待选定**）。
 其中 `dtb/board-phy-pwrc.dts` 源自 Linux 内核源码树（GPL-2.0）的派生文件，`scripts/` 内脚本为本项目原创；对外发布前请确认相应许可证与署名。
 
 ## 待补充清单
