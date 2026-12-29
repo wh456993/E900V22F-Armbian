@@ -3,3 +3,6 @@
 .DS_Store
 __pycache__/
 *.pyc
+
+# 仅本地保留的内部资料（诊断报告、旧版手册、备份），不入库
+/internal/

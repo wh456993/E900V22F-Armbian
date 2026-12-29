@@ -38,6 +38,18 @@
 - 首次登录后请立刻修改 root 密码；`mihomo` 的 `secret` 请用强随机值。
 - 直接写 `/dev/mem` 寄存器（`gxlx3-eth-fix.py`）必须 root，且有导致系统异常的风险，详见主手册 §8.6。
 
+## 内部资料目录（不入库）
+
+`internal/` 只在本机保留，已在 `.gitignore` 中排除，**不要提交到公开仓库**。里面是带真实设备标识/口令/订阅信息的原始材料：
+
+- 早期诊断与实施报告（`E900-ETH-DIAG-01…`、`E900-ETH-FIX-01/02…`、`E900-MIHOMO-03…`）
+- 内部版 v1 手册、原始信息汇总、工作汇报
+- `E900-ETH-FIX-01备份/`（当时的 `board.dtb`、`eth-rmii-fix.*`、`uEnv.txt`、`zImage`/`uInitrd`）
+- `e900-eth-fix/`：修复期间的中间产物（`dtb-work/` 含 `board-phy.dts` 中间版本与 `regdump*.py`、参考驱动 `ref/`、内核源码树与 tarball）
+- 镜像 `armbian-e900v22e.img(.gz)`
+
+如需把其中某份材料公开，请先单独脱敏（MAC/UUID/口令/订阅/出口 IP）后再移出 `internal/` 并入库。
+
 ## 许可证
 
 见 `LICENSE`（**待作者选定**）。
